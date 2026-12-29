@@ -1,144 +1,144 @@
 # Todo List API (Gin + GORM + PostgreSQL)
 
-Project backend API untuk manajemen to-do list dengan autentikasi JWT, kategori, dan profil pengguna. Dibuat dengan Go, framework Gin, ORM GORM, dan database PostgreSQL. Cocok untuk belajar pembuatan backend Go dari nol.
+Backend API for todo list management with JWT authentication, categories, and user profiles. Built with Go, Gin web framework, GORM ORM, and PostgreSQL database. Designed for learning backend Go development from scratch.
 
-## 🚀 Fitur Utama (3 MVP)
+## 🚀 Key Features (3 MVP)
 
-### MVP 1: Auth & Keamanan
-- **Sign up** — pendaftaran user baru dengan email dan password
-- **Login** — access token berlaku **15 menit**, refresh token berlaku **24 jam**
-- **Remember me** — refresh token berlaku **7 hari** (168 jam)
-- **Change password** — ganti password dengan verifikasi password lama
-- Semua route terlindungi oleh middleware JWT
+### MVP 1: Authentication & Security
+- **Sign up** — register new user with email and password
+- **Login** — access token valid for **15 minutes**, refresh token valid for **24 hours**
+- **Remember me** — refresh token valid for **7 days** (168 hours)
+- **Change password** — change password with old password verification
+- All routes protected by JWT middleware
 
 ### MVP 2: CRUD To-Do List
-- **Create** — buat to-do baru (judul, deskripsi, opsional kategori)
-- **Read detail** — lihat satu to-do berdasarkan ID
-- **Update** — ubah judul, deskripsi, status selesai, dan kategori
-- **Delete** — hapus to-do
-- Tanpa kategori → otomatis masuk ke "Uncategorized"
+- **Create** — create new todo (title, description, optional category)
+- **Read detail** — view single todo by ID
+- **Update** — change title, description, completion status, and category
+- **Delete** — remove todo
+- Without category → automatically goes to **"Uncategorized"**
 
-### MVP 3: CRUD Kategori & Profil
-- **Kategori** — create, read, update, delete kategori (terpisah dari to-do)
-- **Profil** — data publik (nama panggilan, foto profil) dan data sensitif (tanggal lahir, alamat)
+### MVP 3: CRUD Category & Profile
+- **Category** — create, read, update, delete categories (separate from todos)
+- **Profile** — public data (nickname, profile photo) and sensitive data (date of birth, address)
 
-## 📁 Struktur Project
+## 📁 Project Structure
 
 ```
 todo-list-gin/
-├── cmd/server/main.go          # Entry point aplikasi
+├── cmd/server/main.go          # Application entry point
 ├── internal/
-│   ├── config/                 # Konfigurasi environment
-│   ├── handler/                # Controller Gin (routes & request handler)
-│   ├── middleware/             # Middleware auth (JWT verification)
-│   ├── model/                  # Struct model database (GORM)
-│   ├── repository/             # Akses database (GORM queries)
-│   └── service/                # Bisnis logika aplikasi
+│   ├── config/                 # Environment configuration
+│   ├── handler/                # Gin controllers (routes & request handlers)
+│   ├── middleware/             # Auth middleware (JWT verification)
+│   ├── model/                  # Database model structs (GORM)
+│   ├── repository/             # Database access (GORM queries)
+│   └── service/                # Business logic
 ├── pkg/
-│   ├── jwt/                    # Utilitas pembuatan & verifikasi JWT
-│   └── password/               # Utilitas hash password (bcrypt)
-├── migrations/                 # File migration SQL
+│   ├── jwt/                    # JWT token creation & verification utilities
+│   └── password/               # Password hashing utilities (bcrypt)
+├── migrations/                 # SQL migration files
 ├── docs/
-│   └── mvp-stories/            # Cerita & penjelasan masing-masing MVP
-├── docker-compose.yml          # Menjalankan Postgres + App via Docker
-├── Dockerfile                  # Build image Go app
-├── .env.example                # Contoh variabel environment
-├── .gitignore                  # File yang tidak di-push ke git
-└── go.mod                      # Dependensi Go
+│   └── mvp-stories/            # Stories & explanations for each MVP
+├── docker-compose.yml          # Run Postgres + App via Docker
+├── Dockerfile                  # Build Go app image
+├── .env.example                # Example environment variables
+├── .gitignore                  # Files not to push to git
+└── go.mod                      # Go dependencies
 ```
 
-## 🛠️ Instalasi & Menjalankan
+## 🛠️ Installation & Running
 
-### Prasyarat
-- [Go](https://go.dev/) 1.22 atau lebih baru
+### Prerequisites
+- [Go](https://go.dev/) 1.22 or newer
 - [Docker](https://www.docker.com/) + [OrbStack](https://orbstack.dev/) (Mac)
-- [Postman](https://www.postman.com/) atau browser untuk Swagger
+- [Postman](https://www.postman.com/) or browser for API testing
 
-### Opsi 1: Menggunakan Docker (Disarankan)
+### Option 1: Using Docker (Recommended)
 
-1. Clone atau buat project ini
-2. Salin `.env.example` menjadi `.env`:
+1. Clone or create this project
+2. Copy `.env.example` to `.env`:
    ```bash
    cp .env.example .env
    ```
-3. Jalankan dengan Docker Compose:
+3. Run with Docker Compose:
    ```bash
    docker-compose up --build
    ```
-4. Server akan berjalan di `http://localhost:8080`
-5. PostgreSQL berjalan di `localhost:5432`
+4. Server will run at `http://localhost:8080`
+5. PostgreSQL runs at `localhost:5432`
 
-### Opsi 2: Tanpa Docker (Manual)
+### Option 2: Without Docker (Manual)
 
-1. Pastikan PostgreSQL sudah terinstall dan berjalan
-2. Buat database `todo_list`
-3. Salin `.env.example` menjadi `.env` dan sesuaikan konfigurasi database
-4. Install dependensi:
+1. Make sure PostgreSQL is installed and running
+2. Create database `todo_list`
+3. Copy `.env.example` to `.env` and adjust database config
+4. Install dependencies:
    ```bash
    go mod tidy
    ```
-5. Jalankan migrasi SQL (opsional, GORM akan auto-migrate saat pertama kali dijalankan):
+5. Run migrations (optional, GORM auto-migrates on first run):
    ```bash
    psql -U postgres -d todo_list -f migrations/001_init_schema.sql
    ```
-6. Jalankan aplikasi:
+6. Run the application:
    ```bash
    go run ./cmd/server
    ```
 
-## 🧪 Testing API
+## 🧪 API Testing
 
-Gunakan Postman atau curl untuk menguji endpoint:
+Use Postman or curl to test endpoints:
 
-### Contoh Signup
+### Example: Signup
 ```bash
 curl -X POST http://localhost:8080/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"email":"user@example.com","password":"password123","full_name":"Prima Maharyono"}'
+  -d '{"email":"user@example.com","password":"password123","full_name":"John Doe"}'
 ```
 
-### Contoh Login
+### Example: Login
 ```bash
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"user@example.com","password":"password123","remember_me":false}'
 ```
 
-### Contoh Create To-Do (butuh access token)
+### Example: Create To-Do (requires access token)
 ```bash
 curl -X POST http://localhost:8080/todos \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <ACCESS_TOKEN>" \
-  -d '{"title":"Belajar Go","description":"Belajar framework Gin","category_id":null}'
+  -d '{"title":"Learn Go","description":"Learn Gin framework","category_id":null}'
 ```
 
-## 📖 Dokumentasi MVP
+## 📖 MVP Documentation
 
-Lihat folder `docs/mvp-stories/` untuk cerita dan penjelasan detail masing-masing fitur:
-- [mvp-1-auth.md](docs/mvp-stories/mvp-1-auth.md) — Autentikasi & Keamanan
+See folder `docs/mvp-stories/` for stories and detailed explanations for each feature:
+- [mvp-1-auth.md](docs/mvp-stories/mvp-1-auth.md) — Authentication & Security
 - [mvp-2-todo.md](docs/mvp-stories/mvp-2-todo.md) — CRUD To-Do List
-- [mvp-3-category-profile.md](docs/mvp-stories/mvp-3-category-profile.md) — Kategori & Profil
+- [mvp-3-category-profile.md](docs/mvp-stories/mvp-3-category-profile.md) — Categories & Profiles
 
-## ⚠️ .gitignore & Keamanan
+## ⚠️ .gitignore & Security
 
-File `.gitignore` telah disertakan untuk mencegah file sensitif di-push ke git:
+The `.gitignore` file is included to prevent sensitive files from being pushed to git:
 
-| File/Folder | Alasan tidak di-push |
-|-------------|---------------------|
-| `.env` | Berisi kunci rahasia (JWT_SECRET, DB_PASSWORD, dll) yang tidak boleh diketahui orang lain |
-| `.env.local` | Konfigurasi lokal yang spesifik untuk development |
-| `bin/`, `dist/` | Hasil build binary yang bisa dihasilkan ulang |
-| `.DS_Store`, `Thumbs.db` | File sistem OS, tidak relevan dengan code |
-| `.vscode/`, `.idea/` | Konfigurasi IDE pribadi |
-| `go.work` | Workspace Go yang bisa berbeda antar developer |
-| `coverage.out` | Hasil coverage test |
+| File/Folder | Reason not to push |
+|-------------|-------------------|
+| `.env` | Contains secrets (JWT_SECRET, DB_PASSWORD, etc.) that must not be exposed |
+| `.env.local` | Local-specific configuration |
+| `bin/`, `dist/` | Build output binaries — can be regenerated with `go build` |
+| `.DS_Store`, `Thumbs.db` | OS system files, not relevant to Go code |
+| `.vscode/`, `.idea/` | IDE personal configuration |
+| `go.work` | Go workspace that may differ per developer |
+| `coverage.out` | Test coverage output |
 
-**Jangan pernah commit file `.env` ke git** karena berisi kunci rahasia dan kredensial database. Gunakan `.env.example` sebagai template yang aman untuk dibagikan.
+**Never commit `.env` to git** because it contains secrets and database credentials. Use `.env.example` as a safe template to share with team members.
 
 ## 📦 Tech Stack
 
-| Komponen | Teknologi |
-|----------|-----------|
+| Component | Technology |
+|-----------|------------|
 | Language | Go 1.22 |
 | Web Framework | Gin |
 | ORM | GORM |
@@ -148,12 +148,12 @@ File `.gitignore` telah disertakan untuk mencegah file sensitif di-push ke git:
 | Env Loader | godotenv |
 | Container | Docker + OrbStack |
 
-## 🎓 Untuk Pemula Go
+## 🎓 For Go Beginners
 
-Project ini dirancang untuk belajar:
-1. Struktur project Go yang rapi (cmd/, internal/, pkg/)
-2. Pemisahan tanggung jawab: Handler → Service → Repository
-3. Penggunaan GORM untuk operasi database
-4. Autentikasi JWT (access token + refresh token)
-5. Keamanan password dengan bcrypt
-6. Dockerisasi aplikasi Go
+This project is designed to help you learn:
+1. Clean Go project structure (cmd/, internal/, pkg/)
+2. Separation of concerns: Handler → Service → Repository
+3. Using GORM for database operations
+4. JWT authentication (access token + refresh token)
+5. Password security with bcrypt
+6. Containerizing Go applications with Docker
