@@ -3,15 +3,21 @@
 # ============================================================================
 
 # Build stage
-FROM golang:1.22-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 # Install git dan ca-certificates (perlu untuk fetch module & HTTPS)
 RUN apk add --no-cache git ca-certificates
 
 WORKDIR /app
 
+# Set proxy untuk module download (kosongkan jika tidak perlu proxy)
+ENV GOPROXY=https://proxy.golang.org,direct
+ENV GOFLAGS=-mod=mod
+
 # Salin go.mod dan go.sum terlebih dahulu untuk cache dependensi
 COPY go.mod go.sum ./
+
+# Download dependensi Go
 RUN go mod download
 
 # Salin seluruh source code
